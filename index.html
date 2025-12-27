@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whoosh - KCIC</title>
+  <link rel="icon" href="images/Logo Whoosh.png" type="image/png">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div id="modal-overlay"></div>
+
+  <header>
+    <div class="navbar">
+      <img src="images/logo-whoos.png" alt="Logo Whoosh" class="logo" />
+      <nav>
+        <ul>
+          <li><a class="" href="index.html">Beranda</a></li>
+          <li><a href="about.html">Tentang</a></li>
+          <li><a href="gallery.html">Galeri</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="video-background">
+        <video autoplay muted loop playsinline poster="poster-image.jpg">
+            <source src="whoosh.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="hero-overlay">
+      <div class="hero-content">
+        
+        <div class="hero-text">
+            <h1>Kereta Cepat Indonesia China</h1>
+            <p>Perjalanan cepat, aman, dan modern dari Jakarta ke Bandung hanya dalam 45 menit.</p>
+            <a href="about.html" class="btn-primary">Pelajari Lebih Lanjut</a>
+        </div>
+
+        <div class="booking-widget">
+            <div class="tabs">
+                <button class="tab-link active" data-tab="one-way">Sekali Jalan</button>
+                <button class="tab-link" data-tab="return">Pulang Pergi</button>
+            </div>
+            <form id="booking-form">
+                <div class="form-group"><label for="from-station">Dari</label><input type="text" id="from-station" placeholder="Stasiun atau kota"><i class="fas fa-map-marker-alt form-icon"></i></div>
+                <div class="form-group"><label for="to-station">Ke</label><input type="text" id="to-station" placeholder="Stasiun atau kota"><i class="fas fa-map-marker-alt form-icon"></i></div>
+                <div class="date-fields">
+                    <div class="form-group half-width"><label for="out-date">Pergi</Slabel><input type="text" id="out-date" placeholder="Pilih tanggal"><i class="fas fa-calendar-alt form-icon"></i></div>
+                    <div class="form-group half-width return-field"><label for="return-date">Pulang</label><input type="text" id="return-date" placeholder="Pilih tanggal"><i class="fas fa-calendar-alt form-icon"></i></div>
+                </div>
+                <div class="form-group passenger-group" id="passenger-selector">
+                    <i class="fas fa-user form-icon"></i>
+                    <span id="passenger-summary">1 Dewasa (26-59)</span>
+                    <i class="fas fa-chevron-down form-icon-right"></i>
+                </div>
+                <a href="#" class="voucher-link">+ Tambah kode voucher</a>
+                <button type="submit" class="submit-btn">Cari tiket</button>
+            </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <h2>Tentang Layanan Kami</h2>
+    <p>Whoosh menghadirkan pengalaman perjalanan baru dengan teknologi kereta cepat kelas dunia, menghubungkan kota-kota besar Indonesia dengan efisien dan nyaman.</p>
+    <div class="features">
+      <div class="feature">
+        <h3>Kecepatan</h3>
+        <p>Melaju hingga 350 km/jam, menjadikan perjalanan lebih efisien.</p>
+      </div>
+      <div class="feature">
+        <h3>Kenyamanan</h3>
+        <p>Interior modern dengan fasilitas lengkap untuk pengalaman terbaik.</p>
+      </div>
+      <div class="feature">
+        <h3>Keamanan</h3>
+        <p>Dilengkapi sistem keselamatan mutakhir dengan pengawasan otomatis.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 PT Kereta Cepat Indonesia China (KCIC) | Desain oleh Fadhil</p>
+  </footer>
+
+  <div id="passenger-modal" class="passenger-modal">
+      <p class="modal-title">Sign in untuk penumpang tersimpan</p>
+      
+      <div class="dropdown-select">
+          <span id="selected-passenger-type">Adult (26 to 59)</span>
+          <i class="fas fa-chevron-down"></i>
+          <div class="dropdown-options">
+              <div data-value="Youth (0 to 25)">Youth (0 to 25)</div>
+              <div data-value="Adult (26 to 59)" class="selected">Adult (26 to 59)</div>
+              <div data-value="Senior (60+)">Senior (60+)</div>
+          </div>
+      </div>
+
+      <div class="passenger-counters">
+          <div class="counter-group" data-type="Remaja">
+              <button type="button" class="btn-counter btn-plus">+</button>
+              <strong>Youth</strong>
+              <span>0 - 25</span>
+          </div>
+          <div class="counter-group" data-type="Dewasa">
+              <button type="button" class="btn-counter btn-plus">+</button>
+              <strong>Adult</strong>
+              <span>26 - 59</span>
+          </div>
+          <div class="counter-group" data-type="Lansia">
+              <button type="button" class="btn-counter btn-plus">+</button>
+              <strong>Senior</strong>
+              <span>60+</span>
+          </div>
+      </div>
+
+      <div id="modal-summary" class="modal-summary">
+          </div>
+      <button id="modal-done-btn" class="btn-primary">Selesai</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

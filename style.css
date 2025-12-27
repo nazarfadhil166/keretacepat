@@ -1,0 +1,388 @@
+/* * STYLE.CSS
+ * File Gaya Utama untuk KCIC WHOOSH (Desain v8 - Profesional & Halus)
+ */
+
+/* Variabel Warna */
+:root {
+    --color-primary: #D90000;
+    --color-primary-dark: #B30000;
+    --color-white: #ffffff;
+    --color-dark-text: #333333;
+    --color-light-text: #555555;
+    --color-light-grey: #f4f4f4;
+    --color-border: #e0e0e0;
+    --color-overlay: rgba(0, 0, 0, 0.6);
+    --color-blue-highlight: #007bff;
+}
+
+/* Pengaturan Dasar */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--color-dark-text);
+    background-color: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+body.menu-open { overflow: hidden; }
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* --- 1. Header & Navbar (Gaya untuk kode Anda) --- */
+header {
+    background-color: var(--color-white);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 2rem;
+}
+.logo {
+    height: 40px;
+    width: auto;
+}
+.navbar nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+.navbar nav a {
+    position: relative;
+    text-decoration: none;
+    color: var(--color-light-text);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+.navbar nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-primary);
+    transition: width 0.3s ease;
+}
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--color-primary);
+}
+/* Bug Fix: Hanya tampilkan garis bawah jika 'active' atau di-hover */
+.navbar nav a.active::after,
+.navbar nav a:hover::after {
+    width: 100%;
+}
+.navbar nav a[href="login.html"],
+.navbar nav a[href="register.html"] {
+    border: 1px solid var(--color-border);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+.navbar nav a[href="register.html"] {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+}
+.navbar nav a[href="login.html"]:hover {
+    background-color: var(--color-light-grey);
+}
+.navbar nav a[href="register.html"]:hover {
+    background-color: var(--color-primary-dark);
+}
+
+/* --- 2. Hero Section (Gaya untuk kode Anda yang dimodifikasi) --- */
+.hero {
+    position: relative;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    overflow: hidden; /* Sembunyikan border video */
+    color: var(--color-white);
+}
+.video-background {
+    position: absolute; 
+    top: 50%; 
+    left: 50%;
+    width: 100%; 
+    height: 100%;
+    z-index: -2;
+    transform: translate(-50%, -50%);
+}
+.video-background video {
+    width: 100%;
+    height: 100%;
+    /* Ini adalah solusi border hitam */
+    object-fit: cover; 
+}
+.hero-overlay {
+    width: 100%;
+    height: 100%;
+    min-height: 550px;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+}
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+}
+.hero-text {
+    flex-basis: 55%;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+.hero-text h1 { font-size: 280%; margin-bottom: 1rem; }
+.hero-text p { font-size: 1.25rem; margin-bottom: 1.5rem; }
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* --- 3. Info Section (Gaya untuk kode Anda) --- */
+.info {
+    padding: 4rem 2rem;
+    text-align: center;
+    background-color: var(--color-white);
+}
+.info h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+.info > p { font-size: 1.1rem; color: var(--color-light-text); max-width: 700px; margin: 0 auto 2.5rem auto; }
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.feature {
+    flex: 1;
+    background-color: var(--color-white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+.feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+.feature h3 { font-size: 1.5rem; color: var(--color-primary); margin-bottom: 0.5rem; }
+
+/* --- 4. Footer (Gaya untuk kode Anda) --- */
+footer {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* --- 5. Booking Widget (Gaya untuk kode baru) --- */
+.booking-widget {
+    flex-basis: 400px;
+    flex-shrink: 0;
+    background-color: var(--color-white);
+    color: var(--color-dark-text);
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+.tabs { display: flex; border-bottom: 1px solid var(--color-border); }
+.tab-link {
+    flex: 1; background: none; border: none; padding: 1rem;
+    font-size: 1rem; font-weight: 600; color: var(--color-light-text);
+    cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s ease;
+}
+.tab-link.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+#booking-form { padding: 1.5rem; }
+.form-group { position: relative; margin-bottom: 1rem; }
+.form-group label {
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--color-light-text); margin-bottom: 0.25rem; display: block;
+}
+.form-group input[type="text"] {
+    width: 100%; padding: 0.8rem 1rem 0.8rem 2.5rem;
+    border: 1px solid #ccc; border-radius: 4px; font-size: 1rem;
+    transition: all 0.2s ease;
+}
+.form-group input[type="text"]:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(217, 0, 0, 0.1);
+    outline: none;
+}
+.form-icon { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: #888; }
+.form-group input[type="text"] + .form-icon { top: 65%; }
+.date-fields { display: flex; gap: 1rem; }
+.half-width { width: 50%; }
+.return-field.hidden { display: none; }
+.passenger-group {
+    background: #f9f9f9; padding: 0.8rem 1rem 0.8rem 2.5rem;
+    border: 1px solid #ccc; border-radius: 4px; cursor: pointer; transition: all 0.2s ease;
+}
+.passenger-group:hover { border-color: #aaa; }
+.form-icon-right { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: #888; }
+.voucher-link {
+    display: inline-block; margin-top: 0.5rem; margin-bottom: 1rem;
+    color: var(--color-blue-highlight); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+}
+.submit-btn {
+    width: 100%; padding: 0.9rem; font-size: 1.1rem; font-weight: 700;
+    background-color: var(--color-primary); color: var(--color-white);
+    border: none; border-radius: 4px; cursor: pointer; transition: all 0.3s ease;
+}
+.submit-btn:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* --- 6. Modal Penumpang (Gaya untuk kode baru) --- */
+#modal-overlay { 
+    display: none; 
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    background-color: var(--color-overlay); 
+    z-index: 1001; 
+}
+.passenger-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--color-white);
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    z-index: 1002;
+    width: 90%;
+    max-width: 380px;
+    padding: 1.5rem;
+}
+.modal-title {
+    font-size: 0.9rem;
+    color: var(--color-light-text);
+    margin-bottom: 1rem;
+}
+/* Dropdown di Modal */
+.dropdown-select {
+    position: relative;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+}
+.dropdown-select i {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.3s ease;
+}
+.dropdown-select.open i {
+    transform: translateY(-50%) rotate(180deg);
+}
+.dropdown-options {
+    display: none;
+    position: absolute;
+    top: 105%;
+    left: 0;
+    width: 100%;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+.dropdown-options div {
+    padding: 0.8rem 1rem;
+    transition: background-color 0.2s;
+}
+.dropdown-options div:hover {
+    background-color: var(--color-light-grey);
+}
+.dropdown-options div.selected {
+    background-color: var(--color-blue-highlight);
+    color: var(--color-white);
+}
+/* Counter di Modal */
+.passenger-counters {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.counter-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.counter-group strong { font-size: 1.1rem; }
+.counter-group span { font-size: 0.9rem; color: var(--color-light-text); }
+.btn-counter {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background-color: var(--color-white);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-blue-highlight);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 0.5rem;
+}
+.btn-counter:hover {
+    background-color: #f0f8ff;
+    border-color: var(--color-blue-highlight);
+}
+.btn-counter:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--color-light-grey);
+}
+/* Ringkasan Modal */
+.modal-summary {
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+    margin-bottom: 1rem;
+}
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+}
+.summary-row span {
+    font-weight: 500;
+}
+#modal-done-btn {
+    width: 100%;
+}
